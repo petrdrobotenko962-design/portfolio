@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Portfolio — Petr Drobotenko</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#ebe5d3;--red:#c93f2b;--blue:#296898;--yellow:#fbb713;--black:#161514;--white:#fbfaf5}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--black);font-family:"Oswald",Impact,sans-serif;overflow-x:hidden}
+  .display{font-family:"Russo One","Oswald",Impact,sans-serif;text-transform:uppercase;line-height:.9}
+  a{color:inherit}
+  .shape{position:absolute;pointer-events:none}
+  .circle{border-radius:50%}
+  section{position:relative;overflow:hidden}
+
+  /* ================= HERO ("Target") ================= */
+  .hero{min-height:100vh;background:var(--paper);display:flex;align-items:center;justify-content:center;flex-direction:column}
+  .hero .disc{left:50%;top:50%;width:min(92vh,76vw);aspect-ratio:1;transform:translate(-50%,-50%);background:var(--red)}
+  .hero .wedge{left:0;top:50%;width:46vw;height:20vh;margin-top:-10vh;background:var(--blue);clip-path:polygon(0 0,100% 50%,0 100%);transform:rotate(-14deg)}
+  .hero .blk{right:5vw;bottom:8vh;width:12vw;height:12vw;background:var(--black);transform:rotate(12deg)}
+  .hero .tr{right:8vw;top:6vh;width:11vw;aspect-ratio:1;background:var(--yellow);clip-path:polygon(0 0,100% 50%,0 100%)}
+  .hero h1{position:relative;z-index:3;font-size:12vw;color:var(--paper);white-space:nowrap;transform:rotate(-6deg);text-shadow:.04em .04em 0 var(--black)}
+  .hero .nm{position:relative;z-index:3;margin-top:5vh;font-family:"Russo One";text-transform:uppercase;letter-spacing:.3em;font-size:clamp(1rem,2.4vw,2rem);color:var(--black);background:var(--paper);padding:.4em 1em;transform:rotate(-6deg)}
+
+  /* ================= PROJECTS ================= */
+  .project{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4vw;padding:12vh 6vw;min-height:100vh}
+  .project.flip{grid-template-columns:1fr 1.1fr}
+  .project.flip .art{order:2}
+  .copy{position:relative;z-index:4}
+  .num{font-size:clamp(1rem,1.6vw,1.3rem);letter-spacing:.3em;font-weight:700;color:var(--red)}
+  .copy h2{font-size:clamp(2.8rem,7.4vw,6.8rem);margin:.15em 0 .3em;transform:rotate(-3deg);transform-origin:left}
+  .copy .tag{display:inline-block;background:var(--black);color:var(--paper);padding:.35em .9em;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.9rem;transform:skewX(-14deg);margin-bottom:1.4rem}
+  .copy p{font-size:clamp(1.02rem,1.5vw,1.28rem);line-height:1.5;max-width:36em;font-weight:500;margin-bottom:1.6rem}
+  .copy ul{list-style:none;margin:0 0 2rem}
+  .copy li{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.92rem;padding:.42rem 0 .42rem 2.2rem;position:relative}
+  .copy li::before{content:"";position:absolute;left:0;top:50%;width:1.2rem;height:1.2rem;transform:translateY(-50%);background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+  .copy li:nth-child(2)::before{background:var(--blue)}
+
+  .btn{display:inline-block;text-decoration:none;color:var(--white);background:var(--red);font-family:"Russo One",sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(1rem,1.5vw,1.25rem);padding:1.1em 2.4em;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);transition:transform .2s,background .2s}
+  .btn:hover{transform:translateX(10px) rotate(-1.5deg);background:var(--black)}
+  .btn.blue{background:var(--blue)}
+  .btn small{display:block;font-family:"Oswald";font-size:.7em;letter-spacing:.2em;opacity:.85;margin-top:.3em}
+
+  /* art panel: themed illustration + a framed slot for the project icon */
+  .art{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;margin:auto}
+  .art svg.scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .art .petals,.art .fish{transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+  .art:hover .petals{transform:rotate(30deg)}
+  .art:hover .fish{transform:translateX(-4%)}
+  .icon{position:absolute;z-index:3;width:42%;aspect-ratio:1;background:var(--white);border:clamp(4px,.7vw,7px) solid var(--black);box-shadow:clamp(6px,1.2vw,12px) clamp(6px,1.2vw,12px) 0 var(--red);overflow:hidden;transition:transform .3s}
+  .icon img{display:block;width:100%;height:100%;object-fit:cover}
+  .icon.r img{object-fit:contain}
+  .icon.l{left:2%;bottom:2%;transform:rotate(-4deg)}
+  .icon.r{right:2%;bottom:2%;transform:rotate(4deg);box-shadow:clamp(6px,1.2vw,12px) clamp(6px,1.2vw,12px) 0 var(--blue)}
+  .art:hover .icon{transform:rotate(0) scale(1.04)}
+  .stripe{position:absolute;inset:auto 0 0 0;height:22px;background:linear-gradient(90deg,var(--red) 33%,var(--yellow) 33% 66%,var(--blue) 66%)}
+
+  /* ================= CONTACT FOOTER ================= */
+  footer{position:relative;background:var(--red);color:var(--paper);padding:10vh 6vw;overflow:hidden;min-height:50vh;display:flex;flex-direction:column;justify-content:center}
+  footer .label{position:relative;z-index:2;letter-spacing:.35em;text-transform:uppercase;font-weight:700;margin-bottom:1.2rem}
+  footer h3{font-size:clamp(2.4rem,7vw,6rem);position:relative;z-index:2;transform:rotate(-3deg);margin-bottom:2.2rem}
+  footer .mailrow{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:1rem 1.4rem;align-items:center}
+  footer .mail{display:inline-block;border:0;cursor:pointer;background:var(--paper);color:var(--black);font-family:"Russo One";font-size:clamp(1rem,2.6vw,2.2rem);padding:.6em 1.2em;transform:rotate(-3deg);transition:transform .2s,background .2s;word-break:break-all;text-align:left}
+  footer .mail:hover,footer .mail:focus-visible{transform:rotate(0) translateX(8px);background:var(--yellow);outline:none}
+  footer .mail.done{background:var(--yellow)}
+  footer .mail small{display:block;font-family:"Oswald";font-size:.38em;letter-spacing:.25em;text-transform:uppercase;opacity:.7;margin-top:.5em}
+  footer .gmail{display:inline-block;text-decoration:none;background:var(--black);color:var(--paper);font-family:"Russo One";text-transform:uppercase;letter-spacing:.08em;font-size:clamp(.9rem,1.5vw,1.2rem);padding:1em 1.8em;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);transition:transform .2s,background .2s}
+  footer .gmail:hover{transform:translateX(8px);background:var(--blue)}
+  footer .t{right:-5%;top:-20%;width:45vw;height:60vw;background:var(--black);clip-path:polygon(100% 0,100% 100%,0 100%)}
+  footer .c{right:14%;bottom:12%;width:12vw;height:12vw;background:var(--yellow)}
+
+  @media (max-width:820px){
+    .project,.project.flip{grid-template-columns:1fr;padding:10vh 7vw}
+    .project.flip .art{order:0}
+    .art{max-width:420px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="shape circle disc"></div><div class="shape wedge"></div><div class="shape blk"></div><div class="shape tr"></div>
+  <h1 class="display">Portfolio</h1>
+  <div class="nm">Petr Drobotenko</div>
+</section>
+
+<!-- ============ AURAFLORA ============ -->
+<section class="project" id="auraflora">
+  <div class="art">
+    <!-- constructivist bouquet: triangle petals, slanted stem, leaf, chat bubble -->
+    <svg class="scene" viewBox="0 0 100 100" aria-hidden="true">
+      <polygon points="52,50 58,50 84,98 76,98" fill="#161514"/>            <!-- stem -->
+      <polygon points="72,78 96,66 80,92" fill="#296898"/>                  <!-- leaf -->
+      <g class="petals">
+        <g transform="translate(55 38)">
+          <polygon transform="rotate(0)"   points="0,-6 -10,-32 10,-32" fill="#c93f2b"/>
+          <polygon transform="rotate(60)"  points="0,-6 -10,-32 10,-32" fill="#296898"/>
+          <polygon transform="rotate(120)" points="0,-6 -10,-32 10,-32" fill="#fbb713"/>
+          <polygon transform="rotate(180)" points="0,-6 -10,-32 10,-32" fill="#161514"/>
+          <polygon transform="rotate(240)" points="0,-6 -10,-32 10,-32" fill="#c93f2b"/>
+          <polygon transform="rotate(300)" points="0,-6 -10,-32 10,-32" fill="#296898"/>
+          <circle r="8" fill="#ebe5d3" stroke="#161514" stroke-width="2"/>
+        </g>
+      </g>
+      <!-- chat bubble = WhatsApp conversation -->
+      <polygon points="4,6 38,6 38,28 20,28 12,36 14,28 4,28" fill="#fbfaf5" stroke="#161514" stroke-width="1.6"/>
+      <circle cx="14" cy="17" r="2" fill="#161514"/><circle cx="21" cy="17" r="2" fill="#c93f2b"/><circle cx="28" cy="17" r="2" fill="#296898"/>
+      <rect x="2" y="48" width="5" height="22" fill="#fbb713" transform="rotate(-14 4 60)"/>
+    </svg>
+    <div class="icon l"><img src="assets/auraflora-icon.png" alt="Auraflora icon" onerror="this.remove()"></div>
+  </div>
+  <div class="copy">
+    <div class="num">№ 01</div>
+    <h2 class="display">Aura&shy;flora</h2>
+    <div class="tag">AI flower-shop assistant · WhatsApp</div>
+    <p>A WhatsApp bot that handles a flower shop's customer chats: it shows the catalog, answers questions, recognises bouquets from customers' photos and runs the full order pipeline, sending the order request to the florists. It also hands over to a manager when needed.</p>
+    <a class="btn" id="wa-link" href="#" target="_blank" rel="noopener noreferrer">Message on WhatsApp<small id="wa-num"></small></a>
+  </div>
+</section>
+
+<!-- ============ FISHNEWS ============ -->
+<section class="project flip" id="fishnews">
+  <div class="art">
+    <!-- constructivist fish made of news: disc body, triangle tail + fin, text-column bars -->
+    <svg class="scene" viewBox="0 0 100 100" aria-hidden="true">
+      <rect x="4"  y="6"  width="56" height="4" fill="#161514"/>
+      <rect x="4"  y="14" width="40" height="4" fill="#c93f2b"/>
+      <rect x="4"  y="22" width="48" height="4" fill="#161514"/>
+      <rect x="4"  y="30" width="30" height="4" fill="#296898"/>
+      <g class="fish">
+        <polygon points="66,52 98,26 98,78" fill="#296898"/>                <!-- tail -->
+        <polygon points="40,34 64,14 62,42" fill="#fbb713"/>                <!-- fin -->
+        <circle cx="46" cy="55" r="27" fill="#161514"/>                     <!-- body -->
+        <polygon points="56,40 70,55 56,70" fill="#c93f2b"/>                <!-- gill -->
+        <circle cx="32" cy="50" r="4" fill="#ebe5d3"/>                      <!-- eye -->
+      </g>
+      <polygon points="2,92 60,76 60,82 2,98" fill="#fbb713"/>              <!-- wave bar -->
+    </svg>
+    <div class="icon r"><img src="assets/fishnews-icon.png" alt="Fishnews icon" onerror="this.remove()"></div>
+  </div>
+  <div class="copy">
+    <div class="num">№ 02</div>
+    <h2 class="display">Fish&shy;news</h2>
+    <div class="tag">Ask the fishing industry's news</div>
+    <p>A chatbot over the fishnews.ru archive: ask about the fishing industry in plain language and get a direct answer with links to the source articles.</p>
+    <p>Under the hood it is a LightRAG-style system: vector and keyword search find the right passages, and a knowledge graph of companies, species and time-stamped facts (Neo4j + Graphiti) adds the context around them.</p>
+    <a class="btn blue" id="fn-link" href="#" target="_blank" rel="noopener noreferrer">Ask Fishnews<small>Open the web app</small></a>
+  </div>
+  <div class="stripe"></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<footer>
+  <div class="shape t"></div><div class="shape circle c"></div>
+  <div class="label">Contact</div>
+  <h3 class="display">Get in<br>touch</h3>
+  <div class="mailrow">
+    <button class="mail" id="copy-mail" type="button" aria-live="polite">petrdrobotenko962@gmail.com<small id="copy-hint">Click to copy</small></button>
+    <a class="gmail" id="gmail-link" href="#" target="_blank" rel="noopener noreferrer">Write in Gmail ↗</a>
+  </div>
+</footer>
+
+<script>
+  // ====== EDIT THESE ======
+  const WHATSAPP_NUMBER  = "66611780694";                 // +66 61 178 0694 (Flowers Phuket)
+  const WHATSAPP_PREFILL = "Здравствуйте, хочу заказать цветы"; // text pre-typed for the visitor
+  const FISHNEWS_URL     = "https://fish.5-star-roi.ru/fishnews/api/chat";
+  // ========================
+  document.getElementById("wa-link").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_PREFILL);
+  document.getElementById("wa-num").textContent = "+" + WHATSAPP_NUMBER;
+  document.getElementById("fn-link").href = FISHNEWS_URL;
+  // ===== contact: copy email on click + Gmail compose link with the address pre-filled =====
+  const EMAIL = "petrdrobotenko962@gmail.com";
+  document.getElementById("gmail-link").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL);
+  const copyBtn = document.getElementById("copy-mail"), hint = document.getElementById("copy-hint");
+  const flash = msg => { hint.textContent = msg; copyBtn.classList.add("done"); setTimeout(() => { hint.textContent = "Click to copy"; copyBtn.classList.remove("done"); }, 2200); };
+  copyBtn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(EMAIL); flash("Copied ✓"); }
+    catch (e) {                                    // fallback for non-secure contexts / older browsers
+      const t = document.createElement("textarea"); t.value = EMAIL; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); flash("Copied ✓"); } catch (_) { flash("Press Ctrl/Cmd+C"); }
+      t.remove();
+    }
+  });
+</script>
+</body>
+</html>
